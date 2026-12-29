@@ -1,0 +1,43 @@
+{
+  "totalItems": 1,
+  "totalItemsText": "1",
+  "items": [
+    {
+      "id": "2066713",
+      "reserveId": "dd543a46-e905-4d2a-a2f9-7f159fdf4696",
+      "title": "JavaScript for Kids",
+      "sortTitle": "JavaScript for Kids A Playful Introduction to Programming",
+      "firstCreatorName": "Nick Morgan",
+      "firstCreatorId": 543749,
+      "type": {
+        "id": "ebook",
+        "name": "eBook"
+      },
+      "isAvailable": true,
+      "availableCopies": 1,
+      "ownedCopies": 1,
+      "holdsCount": 0,
+      "starRating": 4.2,
+      "publishDate": "2014-12-14T00:00:00Z",
+      "publishDateText": "12/14/2014",
+      "covers": {
+        "cover150Wide": {
+          "href": "https://img2.od-cdn.com/ImageType-150/0111-1/DD5/43A/46/{DD543A46-E905-4D2A-A2F9-7F159FDF4696}Img150.jpg"
+        }
+      },
+      "formats": [
+        {
+          "id": "ebook-epub-adobe",
+          "name": "EPUB eBook",
+          "fulfillmentType": "epub"
+        }
+      ]
+    }
+  ],
+  "links": {
+    "self": {
+      "page": 1,
+      "pageText": "1"
+    }
+  }
+}

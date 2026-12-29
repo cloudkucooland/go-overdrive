@@ -1,0 +1,64 @@
+{
+  "id": "frisco",
+  "preferredKey": "frisco",
+  "visitorKey": "frisco-visitor",
+  "fulfillmentId": "frisco",
+  "websiteId": 313,
+  "accessId": 1503,
+  "parentCRAccessId": 533,
+  "name": "Frisco Public Library",
+  "status": "Live",
+  "type": "DLR",
+  "isConsortium": false,
+  "accounts": [-1],
+  "settings": {
+    "primaryColor": {
+      "hex": "#0264ae",
+      "rgb": {
+        "red": 2,
+        "green": 100,
+        "blue": 174
+      }
+    },
+    "secondaryColor": {
+      "hex": "#6e225a",
+      "rgb": {
+        "red": 110,
+        "green": 34,
+        "blue": 90
+      }
+    },
+    "logo140X60": {
+      "href": "https://thunder.cdn.overdrive.com/logo-resized/1503?1679505187"
+    },
+    "cookieSetting": "Never"
+  },
+  "links": {
+    "libraryHome": {
+      "href": "https://friscolibrary.com/"
+    },
+    "cardAcquisitionUrl": {
+      "href": "https://friscolibrary.com/membership"
+    },
+    "librarySupportUrl": {
+      "href": "https://friscolibrary.com/contactus"
+    },
+    "librarySupportEmail": {
+      "href": "library@friscotexas.gov"
+    }
+  },
+  "formats": [
+    {
+      "mediaType": "ebook",
+      "id": "ebook-epub-adobe",
+      "name": "EPUB eBook"
+    },
+    {
+      "mediaType": "audiobook",
+      "id": "audiobook-mp3",
+      "name": "MP3 audiobook"
+    }
+  ],
+  "primaryPlatform": "lightning",
+  "enabledPlatforms": ["lightning", "libby"]
+}
