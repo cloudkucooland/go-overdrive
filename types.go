@@ -1,26 +1,28 @@
 package overdrive
 
-
+import (
+	"encoding/json"
+)
 
 // Library represents a public library entity in OverDrive.
 type Library struct {
-	ID               string           `json:"id"`
-	PreferredKey     string           `json:"preferredKey"`
-	VisitorKey       string           `json:"visitorKey"`
-	FulfillmentID    string           `json:"fulfillmentId"`
-	WebsiteID        int              `json:"websiteId"`
-	AccessID         int              `json:"accessId"`
-	ParentCRAccessID int              `json:"parentCRAccessId,omitempty"`
-	Name             string           `json:"name"`
-	Status           string           `json:"status"`
-	Type             string           `json:"type"`
-	IsConsortium     bool             `json:"isConsortium"`
-	Accounts         []int            `json:"accounts"`
-	Settings         LibrarySettings  `json:"settings"`
-	Links            map[string]Link  `json:"links"`
-	Formats          []LibraryFormat  `json:"formats,omitempty"`
-	PrimaryPlatform  string           `json:"primaryPlatform"`
-	EnabledPlatforms []string         `json:"enabledPlatforms"`
+	ID               string          `json:"id"`
+	PreferredKey     string          `json:"preferredKey"`
+	VisitorKey       string          `json:"visitorKey"`
+	FulfillmentID    string          `json:"fulfillmentId"`
+	WebsiteID        int             `json:"websiteId"`
+	AccessID         int             `json:"accessId"`
+	ParentCRAccessID int             `json:"parentCRAccessId,omitempty"`
+	Name             string          `json:"name"`
+	Status           string          `json:"status"`
+	Type             string          `json:"type"`
+	IsConsortium     bool            `json:"isConsortium"`
+	Accounts         []int           `json:"accounts"`
+	Settings         LibrarySettings `json:"settings"`
+	Links            map[string]Link `json:"links"`
+	Formats          []LibraryFormat `json:"formats,omitempty"`
+	PrimaryPlatform  string          `json:"primaryPlatform"`
+	EnabledPlatforms []string        `json:"enabledPlatforms"`
 }
 
 type LibrarySettings struct {
@@ -51,47 +53,47 @@ type LibraryFormat struct {
 
 // SearchResponse represents the result of a media search query.
 type SearchResponse struct {
-	TotalItems     int              `json:"totalItems"`
-	TotalItemsText string           `json:"totalItemsText"`
-	Items          []MediaItem      `json:"items"`
-	Facets         map[string]Facet `json:"facets,omitempty"`
-	Links          map[string]Link  `json:"links,omitempty"`
+	TotalItems     int                        `json:"totalItems"`
+	TotalItemsText string                     `json:"totalItemsText"`
+	Items          []MediaItem                `json:"items"`
+	Facets         map[string]json.RawMessage `json:"facets,omitempty"`
+	Links          map[string]Link            `json:"links,omitempty"`
 }
 
 type Facet struct {
-	Name  string       `json:"name"`
-	Items []FacetItem  `json:"items"`
+	Name  string      `json:"name"`
+	Items []FacetItem `json:"items"`
 }
 
 type FacetItem struct {
-	IsApplied       bool   `json:"isApplied"`
-	TotalItems      int    `json:"totalItems"`
-	TotalItemsText  string `json:"totalItemsText"`
-	ID              string `json:"id"`
-	Name            string `json:"name"`
+	IsApplied      bool   `json:"isApplied"`
+	TotalItems     int    `json:"totalItems"`
+	TotalItemsText string `json:"totalItemsText"`
+	ID             string `json:"id"`
+	Name           string `json:"name"`
 }
 
 type MediaItem struct {
-	ID                 string          `json:"id"`
-	ReserveID          string          `json:"reserveId,omitempty"`
-	Title              string          `json:"title"`
-	SortTitle          string          `json:"sortTitle"`
-	FirstCreatorName   string          `json:"firstCreatorName"`
-	FirstCreatorID     int             `json:"firstCreatorId"`
-	Type               MediaType       `json:"type"`
-	IsAvailable        bool            `json:"isAvailable"`
-	AvailableCopies    int             `json:"availableCopies"`
-	OwnedCopies        int             `json:"ownedCopies"`
-	HoldsCount         int             `json:"holdsCount"`
-	StarRating         float64         `json:"starRating"`
-	PublishDate        string          `json:"publishDate"`
-	PublishDateText    string          `json:"publishDateText"`
-	Covers             Covers          `json:"covers"`
-	Formats            []MediaFormat   `json:"formats"`
-	EstimatedWaitDays  int             `json:"estimatedWaitDays,omitempty"`
-	AvailabilityType   string          `json:"availabilityType,omitempty"`
-	IsOwned            bool            `json:"isOwned"`
-	IsHoldable         bool            `json:"isHoldable"`
+	ID                string        `json:"id"`
+	ReserveID         string        `json:"reserveId,omitempty"`
+	Title             string        `json:"title"`
+	SortTitle         string        `json:"sortTitle"`
+	FirstCreatorName  string        `json:"firstCreatorName"`
+	FirstCreatorID    int           `json:"firstCreatorId"`
+	Type              MediaType     `json:"type"`
+	IsAvailable       bool          `json:"isAvailable"`
+	AvailableCopies   int           `json:"availableCopies"`
+	OwnedCopies       int           `json:"ownedCopies"`
+	HoldsCount        int           `json:"holdsCount"`
+	StarRating        float64       `json:"starRating"`
+	PublishDate       string        `json:"publishDate"`
+	PublishDateText   string        `json:"publishDateText"`
+	Covers            Covers        `json:"covers"`
+	Formats           []MediaFormat `json:"formats"`
+	EstimatedWaitDays int           `json:"estimatedWaitDays,omitempty"`
+	AvailabilityType  string        `json:"availabilityType,omitempty"`
+	IsOwned           bool          `json:"isOwned"`
+	IsHoldable        bool          `json:"isHoldable"`
 }
 
 type MediaType struct {
@@ -110,11 +112,11 @@ type CoverInfo struct {
 }
 
 type MediaFormat struct {
-	ID                string `json:"id"`
-	Name              string `json:"name"`
-	FulfillmentType   string `json:"fulfillmentType,omitempty"`
-	ISBN              string `json:"isbn,omitempty"`
-	Duration          string `json:"duration,omitempty"`
+	ID              string `json:"id"`
+	Name            string `json:"name"`
+	FulfillmentType string `json:"fulfillmentType,omitempty"`
+	ISBN            string `json:"isbn,omitempty"`
+	Duration        string `json:"duration,omitempty"`
 }
 
 // Availability represents title availability details from batch lookup.

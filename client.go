@@ -12,8 +12,8 @@ import (
 )
 
 const (
-	DefaultBaseURL = "https://thunder.api.overdrive.com/v2"
-	DefaultClientID = "dewey"
+	DefaultBaseURL   = "https://thunder.api.overdrive.com/v2"
+	DefaultClientID  = "dewey"
 	DefaultUserAgent = "go-overdrive/1.0"
 )
 
